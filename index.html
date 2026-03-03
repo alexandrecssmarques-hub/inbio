@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arabidopsis Biggest Mutants Ranker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Top 10 Biggest <em>Arabidopsis thaliana</em> Mutants</h1>
+        <p>
+          Ranked by reported whole-plant, organ, or seed size increase in the literature. Uses
+          standard Arabidopsis AGI gene codes and links to TAIR (arabidopsis.org).
+        </p>
+      </header>
+
+      <section class="controls">
+        <label for="metric">Rank by:</label>
+        <select id="metric">
+          <option value="sizeFold">Estimated size fold-change</option>
+          <option value="confidence">Evidence confidence</option>
+          <option value="year">Publication year</option>
+        </select>
+      </section>
+
+      <section>
+        <ol id="mutant-list" class="mutant-list"></ol>
+      </section>
+
+      <section class="notes">
+        <h2>Method</h2>
+        <p>
+          This list is a practical research summary intended for exploration, not a definitive
+          meta-analysis. Article findings were interpreted with ChatGPT-style summarization support
+          and normalized into a comparable score. Always verify details in primary papers and TAIR.
+        </p>
+      </section>
+    </main>
+
+    <template id="mutant-template">
+      <li class="card">
+        <div class="card-header">
+          <span class="rank"></span>
+          <h3 class="name"></h3>
+          <span class="fold"></span>
+        </div>
+        <p class="gene"></p>
+        <p class="summary"></p>
+        <div class="meta">
+          <span class="confidence"></span>
+          <span class="year"></span>
+        </div>
+        <p>
+          <a class="tair" target="_blank" rel="noopener noreferrer">View on arabidopsis.org (TAIR)</a>
+        </p>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
